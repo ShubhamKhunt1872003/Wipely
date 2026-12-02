@@ -15,6 +15,8 @@ import { GOOGLE_REVIEWS_PROFILE_URL } from '../data/googleReviews';
 import { useGoogleReviews } from '../hooks/useGoogleReviews';
 import RecentJobs from '../components/RecentJobs';
 import { JOB_PHOTOS } from '../data/jobPhotos';
+import BeforeAfterJob from '../components/BeforeAfterJob';
+import { ALL_BEFORE_AFTER } from '../data/beforeAfterPhotos';
 
 const Reviews: React.FC = () => {
   const { reviews, rating, userRatingCount, isLive } = useGoogleReviews();
@@ -112,6 +114,13 @@ const Reviews: React.FC = () => {
           </motion.div>
         </div>
       </section>
+
+      {/* Real before/after pairs from a recent job */}
+      <BeforeAfterJob
+        pairs={ALL_BEFORE_AFTER}
+        background="bg-gray-50"
+        title="Don't Just Take Our Word for It"
+      />
 
       {/* Real job photos (replaces stock before/after carousel) */}
       <RecentJobs

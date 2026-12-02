@@ -12,6 +12,8 @@ import {
   Heart
 } from 'lucide-react';
 import ovenBanner from "../../images/ovenBanner.jpg";
+import BeforeAfterJob from "../../components/BeforeAfterJob";
+import { BEFORE_AFTER } from "../../data/beforeAfterPhotos";
 
 const OvenCleaning: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
@@ -339,6 +341,14 @@ const OvenCleaning: React.FC = () => {
           </motion.div>
         </div>
       </section>
+
+      {/* Real before/after from a recent job */}
+      <BeforeAfterJob
+        pairs={[BEFORE_AFTER.oven, BEFORE_AFTER.cooktop]}
+        background="bg-gray-50"
+        title="Real Oven Cleaning Results"
+        description="Before and after photos taken by our cleaner on a recent job in Melbourne. No stock images."
+      />
 
       {/* FAQ Section */}
       <section className="bg-emerald-50 py-14">

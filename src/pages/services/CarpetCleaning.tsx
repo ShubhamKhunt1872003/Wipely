@@ -15,6 +15,8 @@ import {
   Heart
 } from 'lucide-react';
 import carpetCleaningSecImg from "../../images/carpetCleaningSecImg.jpg";
+import BeforeAfterJob from "../../components/BeforeAfterJob";
+import { BEFORE_AFTER } from "../../data/beforeAfterPhotos";
 
 const CarpetCleaning: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
@@ -421,6 +423,14 @@ const CarpetCleaning: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Real before/after from a recent job */}
+      <BeforeAfterJob
+        pairs={[BEFORE_AFTER.carpet]}
+        background="bg-gray-50"
+        title="Real Carpet Results"
+        description="Before and after photos of a bedroom carpet, taken by our cleaner on a recent job in Melbourne."
+      />
 
       {/* Customer Reviews */}
       <section className="py-12 bg-white">
