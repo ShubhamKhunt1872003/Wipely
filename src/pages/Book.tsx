@@ -32,6 +32,7 @@ import postalCodes from "../data/postalcode.json";
 import pricing from "../data/pricing.json";
 import extras from "../data/extras.json";
 import AddonCard from "../components/booking/AddonCard";
+import Confetti from "../components/Confetti";
 import { track, trackCustom } from "../lib/metaPixel";
 import { getAttribution, getMetaCookies } from "../lib/utm";
 import { generateBookingRef } from "../lib/bookingRef";
@@ -1358,6 +1359,7 @@ const Book: React.FC = () => {
   if (isSubmitted) {
     return (
       <div className="py-16 sm:py-24 min-h-screen bg-gradient-to-br from-emerald-50 to-sage-50 flex items-center justify-center">
+        <Confetti />
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}

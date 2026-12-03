@@ -25,8 +25,9 @@ var WIPELY = {
   replyTo: 'info@wipely.au',
   siteUrl: 'https://www.wipely.au',
   // Must be a PNG/JPG on a public URL: Gmail and Outlook don't display SVG logos.
-  // Same wordmark as the website header (public/images/wipely-logo.png, 1600x699).
-  logoUrl: 'https://www.wipely.au/images/wipely-logo.png',
+  // White wordmark, as in the website footer (public/images/wipely-logo-white.png,
+  // 1600x699). It sits on the navy header band below, so it needs that dark background.
+  logoUrl: 'https://www.wipely.au/images/wipely-logo-white.png',
   phoneDisplay: '+61 435 137 936',
   phoneHref: 'tel:+61435137936',
   whatsappUrl: 'https://wa.me/61435137936',
@@ -151,10 +152,10 @@ function buildBookingConfirmationHtml(p) {
     '<table role="presentation" class="wp-container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(20,26,46,0.06);">' +
 
       // Brand header
-      '<tr><td class="wp-pad" align="center" style="padding:20px 32px 16px;border-bottom:1px solid ' + W.line + ';">' +
+      '<tr><td class="wp-pad" align="center" bgcolor="' + W.ink + '" style="padding:20px 32px 16px;background:' + W.ink + ';">' +
         // Alt text is styled so the brand name still reads well if images are blocked.
         '<a href="' + W.siteUrl + '" style="text-decoration:none;">' +
-          '<img src="' + W.logoUrl + '" width="128" height="56" alt="Wipely" style="display:block;border:0;width:128px;height:56px;font-family:' + font_() + ';font-size:26px;font-weight:800;color:' + W.ink + ';">' +
+          '<img src="' + W.logoUrl + '" width="128" height="56" alt="Wipely" style="display:block;border:0;width:128px;height:56px;font-family:' + font_() + ';font-size:26px;font-weight:800;color:#ffffff;">' +
         '</a>' +
       '</td></tr>' +
 

@@ -2,23 +2,31 @@
  * Wipely booking form receiver (Google Apps Script web app).
  *
  * Replaces the existing doPost in the Apps Script project. It needs
- * BookingConfirmationEmail.gs in the same project, for sendBookingConfirmation and
- * generateBookingRef_. See apps-script/README.md.
+ * BookingConfirmationEmail.gs and OwnerNotificationEmail.gs in the same project.
+ * See apps-script/README.md.
  *
  * Changes from the previous version:
  *  - Saves the booking reference, preferred date and preferred time in new columns S–U.
  *    Columns A–R are unchanged, so existing sheet rows still line up.
- *  - Puts the booking reference in the owner's email subject and body.
- *  - Sends the customer a branded confirmation email.
+ *  - Sends the customer a branded confirmation email, then the owner a branded
+ *    "new booking" email (OwnerNotificationEmail.gs) that includes the booking reference.
  *  - Returns bookingRef and emailSent so the website can show them.
  *  - Email problems (e.g. the daily quota) no longer turn a saved booking into an
  *    error. Before, the customer saw "failed" and booked again, creating a duplicate row.
  */
+var BOOKING_SHEET_ID = '1yv0EJsDKquUZX-YeCcN4wfd_jq4KQKqT4k4CLjhGz3M';
+var BOOKING_SHEET_NAME = 'Wipely'; // Change to your sheet name
+
+/** Link to the bookings sheet, used by the owner email's "Open bookings sheet" button. */
+function bookingSheetUrl_() {
+  return 'https://docs.google.com/spreadsheets/d/' + BOOKING_SHEET_ID + '/edit';
+}
+
 function doPost(e) {
   try {
     var sheet = SpreadsheetApp
-      .openById('1yv0EJsDKquUZX-YeCcN4wfd_jq4KQKqT4k4CLjhGz3M')
-      .getSheetByName('Wipely'); // Change to your sheet name
+      .openById(BOOKING_SHEET_ID)
+      .getSheetByName(BOOKING_SHEET_NAME);
 
     var payload = {};
     if (e.postData && e.postData.type === 'application/json') {
@@ -68,39 +76,14 @@ function doPost(e) {
 
     sheet.appendRow(row);
 
-    // ---- Owner notification. The booking is already saved, so a failure here is logged, not returned.
-    try {
-      var owner = "wipelycleaning@gmail.com"; // CHANGE THIS
-      var subject = "New Wipely Inquiry – " + bookingRef;
-      var body =
-        "New Wipely Inquiry\n\n" +
-        "Booking Ref: " + bookingRef + "\n" +
-        "Name: " + (payload.firstName || '') + " " + (payload.lastName || '') + "\n" +
-        "Email: " + (payload.email || '') + "\n" +
-        "Phone: " + (payload.phone || '') + "\n" +
-        "Postal Code: " + (payload.postalCode || '') + "\n" +
-        "Address: " + (payload.address || '') + "\n" +
-        "Service: " + (payload.serviceLabel || payload.serviceType || '') + " | " + (payload.frequency || '') + "\n" +
-        "Preferred Date: " + (payload.preferredDateLabel || payload.preferredDate || '') + "\n" +
-        "Preferred Time: " + (payload.preferredTimeLabel || payload.preferredTime || '') + "\n" +
-        "Bedrooms: " + (payload.bedrooms || 0) + " | Bathrooms: " + (payload.bathrooms || 0) + "\n" +
-        "Extras: " + (payload.extrasLabels || (Array.isArray(payload.extras) ? payload.extras.join(', ') : '')) + "\n" +
-        "Estimated Price: " + (payload.estimatedPrice || '') + "\n" +
-        "Notes: " + (payload.notes || '') + "\n" +
-        "Submitted At: " + (payload.submittedAt || '') + "\n";
-
-      MailApp.sendEmail({
-        to: owner,
-        subject: subject,
-        body: body,
-        replyTo: payload.email || owner // "Reply" in Gmail goes straight to the customer
-      });
-    } catch (ownerErr) {
-      console.error('Owner notification failed for ' + bookingRef + ': ' + ownerErr);
-    }
-
-    // ---- Customer confirmation (BookingConfirmationEmail.gs). Never throws.
+    // ---- Customer confirmation first (BookingConfirmationEmail.gs), so the owner
+    // email can say whether it went out. Neither email function throws: the booking
+    // is already saved.
     var customerMail = sendBookingConfirmation(payload);
+    payload.customerEmailSent = customerMail.sent;
+
+    // ---- Owner notification (OwnerNotificationEmail.gs). Recipient: OWNER_NOTIFY.to
+    sendOwnerNotification(payload, bookingSheetUrl_());
 
     return ContentService
       .createTextOutput(JSON.stringify({
