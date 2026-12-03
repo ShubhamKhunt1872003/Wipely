@@ -1357,7 +1357,7 @@ const Book: React.FC = () => {
 
   if (isSubmitted) {
     return (
-      <div className="pt-16 min-h-screen bg-gradient-to-br from-emerald-50 to-sage-50 flex items-center justify-center">
+      <div className="py-16 sm:py-24 min-h-screen bg-gradient-to-br from-emerald-50 to-sage-50 flex items-center justify-center">
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
