@@ -16,6 +16,12 @@
 var WIPELY = {
   brandName: 'Wipely',
   senderName: 'Wipely Cleaning Services',
+  // Sends From this address when it's set up as a verified "Send mail as" alias in the
+  // Gmail account running the script, routed through GoDaddy's SMTP (see README).
+  // wipely.au's SPF (-all) + DMARC (p=reject) mean Google must NOT send as this
+  // address directly, so without the alias the script falls back to the account's
+  // own address.
+  fromAddress: 'info@wipely.au',
   replyTo: 'info@wipely.au',
   siteUrl: 'https://www.wipely.au',
   // Must be a PNG/JPG on a public URL: Gmail and Outlook don't display SVG logos.
@@ -52,15 +58,29 @@ function sendBookingConfirmation(p) {
     }
     var data = Object.assign({}, p, { bookingRef: bookingRef });
 
+    var subject = 'Booking request received – ' + bookingRef + ' | Wipely';
+    var html = buildBookingConfirmationHtml(data);
+    var text = buildBookingConfirmationText(data);
+
+    if (hasSendAsAlias_(WIPELY.fromAddress)) {
+      GmailApp.sendEmail(to, subject, text, {
+        htmlBody: html,
+        name: WIPELY.senderName,
+        from: WIPELY.fromAddress,
+        replyTo: WIPELY.replyTo
+      });
+      return { sent: true, bookingRef: bookingRef, from: WIPELY.fromAddress };
+    }
+
     MailApp.sendEmail({
       to: to,
-      subject: 'Booking request received – ' + bookingRef + ' | Wipely',
-      htmlBody: buildBookingConfirmationHtml(data),
-      body: buildBookingConfirmationText(data),
+      subject: subject,
+      htmlBody: html,
+      body: text,
       name: WIPELY.senderName,
       replyTo: WIPELY.replyTo
     });
-    return { sent: true, bookingRef: bookingRef };
+    return { sent: true, bookingRef: bookingRef, from: 'script account' };
   } catch (err) {
     console.error('Booking confirmation email failed for ' + bookingRef + ': ' + err);
     return { sent: false, bookingRef: bookingRef, error: String(err) };
@@ -288,6 +308,18 @@ function testBookingConfirmationEmail() {
 }
 
 // ---------- helpers ----------
+
+/** True when the Gmail account running the script has `address` as a verified "Send mail as" alias. */
+function hasSendAsAlias_(address) {
+  if (!address) return false;
+  try {
+    var want = String(address).toLowerCase();
+    return GmailApp.getAliases().some(function (a) { return String(a).toLowerCase() === want; });
+  } catch (err) {
+    console.error('Could not read Gmail aliases: ' + err);
+    return false;
+  }
+}
 
 function detailRow_(label, valueHtml) {
   return '<tr>' +
