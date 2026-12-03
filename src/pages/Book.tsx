@@ -34,6 +34,7 @@ import extras from "../data/extras.json";
 import AddonCard from "../components/booking/AddonCard";
 import { track, trackCustom } from "../lib/metaPixel";
 import { getAttribution, getMetaCookies } from "../lib/utm";
+import { generateBookingRef } from "../lib/bookingRef";
 
 // Import service-specific extras
 const regularCleaningExtras = [
@@ -419,6 +420,9 @@ const Book: React.FC = () => {
 
   const [currentStep, setCurrentStep] = useState(1);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  // Set on a successful submit; shown on the success screen and emailed to the customer.
+  const [bookingRef, setBookingRef] = useState("");
+  const [submittedEmail, setSubmittedEmail] = useState("");
   const [selectedExtras, setSelectedExtras] = useState<string[]>(
     preselectedExtraId ? [preselectedExtraId] : [],
   );
@@ -966,8 +970,46 @@ const Book: React.FC = () => {
     const attribution = getAttribution();
     const { fbc, fbp } = getMetaCookies();
 
+    // One reference per attempt: a retry after a failed submit gets a new one,
+    // so a half-saved first attempt can never share an ID with the real booking.
+    const ref = generateBookingRef();
+    const serviceLabel =
+      allServiceTypes.find((s) => s.value === data.serviceType)?.label ||
+      data.serviceType;
+
     const formData = {
       ...data,
+      bookingRef: ref,
+      // Human-readable copies of the coded fields, used by the Apps Script
+      // confirmation email (apps-script/BookingConfirmationEmail.gs) so the
+      // script doesn't have to duplicate the site's label/price tables.
+      serviceLabel,
+      frequencyLabel:
+        data.serviceType === "regular_cleaning"
+          ? frequencyOptions.find((f) => f.value === data.frequency)?.label ||
+            data.frequency
+          : "One-off",
+      preferredDateLabel: data.preferredDate
+        ? new Date(data.preferredDate + "T00:00:00").toLocaleDateString(
+            "en-AU",
+            { weekday: "long", day: "numeric", month: "long", year: "numeric" },
+          )
+        : "",
+      preferredTimeLabel:
+        TIME_SLOT_LABELS[data.preferredTime] || data.preferredTime,
+      extrasLabels: selectedExtras
+        .map((id) => {
+          const name = currentServiceExtras.find((e) => e.id === id)?.name || id;
+          if (id === "carpet_steam" || id === "carpet_steam_custom") {
+            return `${name} (${selectedCarpets} carpet${selectedCarpets > 1 ? "s" : ""})`;
+          }
+          return name;
+        })
+        .join(", "),
+      springCleaningHoursLabel:
+        data.serviceType === "spring_cleaning"
+          ? `${selectedHours} hour${selectedHours > 1 ? "s" : ""}`
+          : "",
       // Address fields - multiple formats for compatibility
       address: data.address || "",
       propertyAddress: data.address || "",
@@ -1026,6 +1068,10 @@ const Book: React.FC = () => {
         // Conversion can be built in Events Manager if needed.
         track('Schedule', getBookingEventParams());
         trackCustom('CompleteBooking', getBookingEventParams());
+        // Prefer the server's ref in case the Apps Script ever issues its own.
+        setBookingRef(response.bookingRef || ref);
+        // Only claim an email went out when the Apps Script says it sent one.
+        setSubmittedEmail(response.emailSent === true ? data.email : "");
         setIsSubmitted(true);
       } else {
         setSnackbarSeverity("error");
@@ -1330,11 +1376,28 @@ const Book: React.FC = () => {
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               Booking Request Received!
             </h2>
-            <p className="text-gray-600 mb-6">
+            {bookingRef && (
+              <div className="mb-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3">
+                <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">
+                  Your booking reference
+                </p>
+                <p className="mt-1 font-mono text-xl font-bold tracking-wider text-gray-900">
+                  {bookingRef}
+                </p>
+              </div>
+            )}
+            <p className="text-gray-600 mb-3">
               Thank you for choosing Wipely! We'll contact you within 24 hours
               to confirm your booking and arrange the perfect time for your
               clean.
             </p>
+            {submittedEmail && (
+              <p className="text-sm text-gray-500 mb-6">
+                A confirmation has been sent to{" "}
+                <span className="font-medium text-gray-700">{submittedEmail}</span>.
+                Can't see it? Check your spam folder.
+              </p>
+            )}
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
