@@ -16,7 +16,7 @@ import { useGoogleReviews } from '../hooks/useGoogleReviews';
 import RecentJobs from '../components/RecentJobs';
 import { JOB_PHOTOS } from '../data/jobPhotos';
 import BeforeAfterJob from '../components/BeforeAfterJob';
-import { ALL_BEFORE_AFTER } from '../data/beforeAfterPhotos';
+import { ALL_JOBS } from '../data/beforeAfterPhotos';
 
 const Reviews: React.FC = () => {
   const { reviews, rating, userRatingCount, isLive } = useGoogleReviews();
@@ -117,7 +117,7 @@ const Reviews: React.FC = () => {
 
       {/* Real before/after pairs from a recent job */}
       <BeforeAfterJob
-        pairs={ALL_BEFORE_AFTER}
+        jobs={ALL_JOBS}
         background="bg-gray-50"
         title="Don't Just Take Our Word for It"
       />

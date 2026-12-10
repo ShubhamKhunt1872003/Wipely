@@ -344,7 +344,7 @@ const OvenCleaning: React.FC = () => {
 
       {/* Real before/after from a recent job */}
       <BeforeAfterJob
-        pairs={[BEFORE_AFTER.oven, BEFORE_AFTER.cooktop]}
+        pairs={[BEFORE_AFTER.job1.oven, BEFORE_AFTER.job2.cooktop, BEFORE_AFTER.job1.cooktop]}
         background="bg-gray-50"
         title="Real Oven Cleaning Results"
         description="Before and after photos taken by our cleaner on a recent job in Melbourne. No stock images."

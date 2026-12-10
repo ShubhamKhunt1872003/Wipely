@@ -1,20 +1,34 @@
-// Real before/after photos from one recent Wipely job (source: src/images/new job/).
-// Each pair shows the same spot photographed by our cleaner before and after the clean.
-// Only photos with a genuine match are paired here. The unmatched shots in that folder
-// (laundry, patio, laminate bedrooms, fridge space) are left out on purpose: don't pair a
-// "before" with an "after" from a different room. Don't swap in stock photos.
-import bathroomBefore from '../images/new job/before/5.jpeg';
-import bathroomAfter from '../images/new job/after/4.jpeg';
-import carpetBefore from '../images/new job/before/8.jpeg';
-import carpetAfter from '../images/new job/after/7.jpeg';
-import cooktopBefore from '../images/new job/before/16.jpeg';
-import cooktopAfter from '../images/new job/after/13.jpeg';
-import ovenBefore from '../images/new job/before/13.jpeg';
-import ovenAfter from '../images/new job/after/16.jpeg';
-import sinkBefore from '../images/new job/before/12.jpeg';
-import sinkAfter from '../images/new job/after/15.jpeg';
-import pantryBefore from '../images/new job/before/15.jpeg';
-import pantryAfter from '../images/new job/after/11.jpeg';
+// Real before/after photos from Wipely jobs, one folder per job:
+//
+//   src/images/cleaning-jobs/<job>/before/<spot>.jpeg
+//   src/images/cleaning-jobs/<job>/after/<spot>.jpeg
+//
+// A before and an after with the same file name show the same spot, photographed by
+// our cleaner on that job. Only pair photos that genuinely match. Don't pair a
+// "before" with an "after" from a different room, and don't use pairs where the
+// difference isn't visible. Never swap in stock photos.
+//
+// To add a job: create src/images/cleaning-jobs/jobN/{before,after}/, import the pairs
+// below, add a CleaningJob to JOBS, and put it first in ALL_JOBS (newest first).
+import j1BathroomBefore from '../images/cleaning-jobs/job1/before/bathroom.jpeg';
+import j1BathroomAfter from '../images/cleaning-jobs/job1/after/bathroom.jpeg';
+import j1CarpetBefore from '../images/cleaning-jobs/job1/before/carpet.jpeg';
+import j1CarpetAfter from '../images/cleaning-jobs/job1/after/carpet.jpeg';
+import j1CooktopBefore from '../images/cleaning-jobs/job1/before/cooktop.jpeg';
+import j1CooktopAfter from '../images/cleaning-jobs/job1/after/cooktop.jpeg';
+import j1OvenBefore from '../images/cleaning-jobs/job1/before/oven.jpeg';
+import j1OvenAfter from '../images/cleaning-jobs/job1/after/oven.jpeg';
+import j1SinkBefore from '../images/cleaning-jobs/job1/before/kitchen-sink.jpeg';
+import j1SinkAfter from '../images/cleaning-jobs/job1/after/kitchen-sink.jpeg';
+import j1PantryBefore from '../images/cleaning-jobs/job1/before/pantry.jpeg';
+import j1PantryAfter from '../images/cleaning-jobs/job1/after/pantry.jpeg';
+
+import j2CooktopBefore from '../images/cleaning-jobs/job2/before/cooktop.jpeg';
+import j2CooktopAfter from '../images/cleaning-jobs/job2/after/cooktop.jpeg';
+import j2CupboardBefore from '../images/cleaning-jobs/job2/before/cupboard.jpeg';
+import j2CupboardAfter from '../images/cleaning-jobs/job2/after/cupboard.jpeg';
+import j2BasinBefore from '../images/cleaning-jobs/job2/before/basin.jpeg';
+import j2BasinAfter from '../images/cleaning-jobs/job2/after/basin.jpeg';
 
 export interface BeforeAfterPair {
   before: string;
@@ -24,43 +38,95 @@ export interface BeforeAfterPair {
   note: string;
 }
 
-export const BEFORE_AFTER = {
+export interface CleaningJob {
+  id: string;
+  /** Short name shown on the job's tab, e.g. "Full home clean". */
+  title: string;
+  /** Where the job was. Keep it to what we actually know (suburb if known, else area). */
+  location: string;
+  pairs: BeforeAfterPair[];
+}
+
+const job1Pairs = {
   bathroom: {
-    before: bathroomBefore,
-    after: bathroomAfter,
+    before: j1BathroomBefore,
+    after: j1BathroomAfter,
     label: 'Bathroom',
     note: 'Floor, bath and vanity cleaned, grime cleared from the corners',
   },
   carpet: {
-    before: carpetBefore,
-    after: carpetAfter,
+    before: j1CarpetBefore,
+    after: j1CarpetAfter,
     label: 'Bedroom carpet',
     note: 'Debris, lint and dirt vacuumed out right up to the skirting',
   },
   cooktop: {
-    before: cooktopBefore,
-    after: cooktopAfter,
-    label: 'Cooktop',
+    before: j1CooktopBefore,
+    after: j1CooktopAfter,
+    label: 'Electric cooktop',
     note: 'Grease spots and food spills removed from the cooktop',
   },
   oven: {
-    before: ovenBefore,
-    after: ovenAfter,
+    before: j1OvenBefore,
+    after: j1OvenAfter,
     label: 'Oven',
     note: 'Oven cavity, racks and door glass degreased',
   },
   sink: {
-    before: sinkBefore,
-    after: sinkAfter,
+    before: j1SinkBefore,
+    after: j1SinkAfter,
     label: 'Kitchen sink & benches',
     note: 'Sink, benchtop, splashback and cupboard doors wiped down',
   },
   pantry: {
-    before: pantryBefore,
-    after: pantryAfter,
+    before: j1PantryBefore,
+    after: j1PantryAfter,
     label: 'Pantry',
     note: 'Shelves wiped out and pantry floor cleaned',
   },
 } satisfies Record<string, BeforeAfterPair>;
 
-export const ALL_BEFORE_AFTER: BeforeAfterPair[] = Object.values(BEFORE_AFTER);
+const job2Pairs = {
+  cooktop: {
+    before: j2CooktopBefore,
+    after: j2CooktopAfter,
+    label: 'Gas cooktop',
+    note: 'Burnt-on grease lifted from the burners, trivets and stainless surface',
+  },
+  cupboard: {
+    before: j2CupboardBefore,
+    after: j2CupboardAfter,
+    label: 'Kitchen cupboard',
+    note: 'Spills and stains scrubbed off every shelf, inside left spotless',
+  },
+  basin: {
+    before: j2BasinBefore,
+    after: j2BasinAfter,
+    label: 'Bathroom basin & tap',
+    note: 'Soap scum and water marks removed from the basin, tap and mirror edge',
+  },
+} satisfies Record<string, BeforeAfterPair>;
+
+/** Individual pairs, for service pages that show only the relevant spots. */
+export const BEFORE_AFTER = {
+  job1: job1Pairs,
+  job2: job2Pairs,
+};
+
+export const JOBS = {
+  job1: {
+    id: 'job1',
+    title: 'Full home clean',
+    location: 'Melbourne, VIC',
+    pairs: Object.values(job1Pairs),
+  },
+  job2: {
+    id: 'job2',
+    title: 'Kitchen & bathroom clean',
+    location: 'Melbourne, VIC',
+    pairs: Object.values(job2Pairs),
+  },
+} satisfies Record<string, CleaningJob>;
+
+/** Newest job first: it's the one shown when the section loads. */
+export const ALL_JOBS: CleaningJob[] = [JOBS.job2, JOBS.job1];

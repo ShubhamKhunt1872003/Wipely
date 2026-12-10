@@ -426,7 +426,7 @@ const CarpetCleaning: React.FC = () => {
 
       {/* Real before/after from a recent job */}
       <BeforeAfterJob
-        pairs={[BEFORE_AFTER.carpet]}
+        pairs={[BEFORE_AFTER.job1.carpet]}
         background="bg-gray-50"
         title="Real Carpet Results"
         description="Before and after photos of a bedroom carpet, taken by our cleaner on a recent job in Melbourne."

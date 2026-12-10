@@ -7,7 +7,7 @@ import ServicesSection from '../components/home/ServicesSection';
 import RecentJobs from '../components/RecentJobs';
 import { JOB_PHOTOS } from '../data/jobPhotos';
 import BeforeAfterJob from '../components/BeforeAfterJob';
-import { ALL_BEFORE_AFTER } from '../data/beforeAfterPhotos';
+import { ALL_JOBS } from '../data/beforeAfterPhotos';
 import WhyWipelyHowItWorks from '../components/home/WhyWipelyHowItWorks';
 import GoogleReviews from '../components/home/GoogleReviews';
 import FAQ from '../components/home/FAQ';
@@ -41,7 +41,7 @@ const Home: React.FC = () => {
       />
       <TrustBar />
       <ServicesSection />
-      <BeforeAfterJob pairs={ALL_BEFORE_AFTER} background="bg-gray-50" />
+      <BeforeAfterJob jobs={ALL_JOBS} background="bg-gray-50" />
       <RecentJobs
         background="bg-white"
         photos={[
