@@ -35,8 +35,12 @@ export function initGA4(): void {
   initialized = true;
 
   window.dataLayer = window.dataLayer || [];
-  function gtag(...args: unknown[]) {
-    window.dataLayer!.push(args);
+  // gtag.js only runs commands pushed as an `arguments` object; a plain array
+  // (e.g. from ...rest) is silently ignored, so nothing would ever be sent.
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  function gtag(..._args: unknown[]) {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer!.push(arguments);
   }
   window.gtag = gtag;
 
