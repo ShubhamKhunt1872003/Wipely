@@ -3,7 +3,12 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { CheckCircle, Phone } from 'lucide-react';
 import Confetti from '../components/Confetti';
-import { loadBookingConfirmation, type BookingConfirmation } from '../lib/bookingConfirmation';
+import {
+  loadBookingConfirmation,
+  markConversionReported,
+  type BookingConfirmation,
+} from '../lib/bookingConfirmation';
+import { adsBookingConversion } from '../lib/ga4';
 
 // useLayoutEffect warns during the build-time prerender (no DOM), so use useEffect there.
 const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
@@ -23,6 +28,14 @@ const BookingConfirmed: React.FC = () => {
     setBooking(loadBookingConfirmation(location.state));
     setChecked(true);
   }, [location.state]);
+
+  // Google Ads "Book appointment" conversion: only for a real booking, once per
+  // booking reference. Direct visits (no booking) never report anything.
+  useEffect(() => {
+    if (booking && markConversionReported(booking.bookingRef)) {
+      adsBookingConversion(booking.bookingRef, booking.value);
+    }
+  }, [booking]);
 
   if (!checked) {
     // Prerendered HTML and the instant before the check: just the background, so a

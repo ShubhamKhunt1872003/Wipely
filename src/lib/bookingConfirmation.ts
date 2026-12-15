@@ -13,6 +13,25 @@ export interface BookingConfirmation {
   bookingRef: string;
   /** Set only when the Apps Script reports the confirmation email was sent. */
   email: string;
+  /** Estimated price in AUD, reported to Google Ads as the conversion value. */
+  value?: number;
+}
+
+const REPORTED_KEY = 'wipely:adsReported';
+
+/**
+ * True the first time it's called for a booking reference in this tab, false after.
+ * Stops a page refresh from re-sending the Google Ads conversion (Google Ads also
+ * de-duplicates by transaction_id, so this is belt and braces).
+ */
+export function markConversionReported(bookingRef: string): boolean {
+  try {
+    if (sessionStorage.getItem(REPORTED_KEY) === bookingRef) return false;
+    sessionStorage.setItem(REPORTED_KEY, bookingRef);
+  } catch {
+    // Storage blocked: report anyway; transaction_id still de-duplicates.
+  }
+  return true;
 }
 
 function isConfirmation(v: unknown): v is BookingConfirmation {
@@ -20,7 +39,8 @@ function isConfirmation(v: unknown): v is BookingConfirmation {
     !!v &&
     typeof (v as BookingConfirmation).bookingRef === 'string' &&
     (v as BookingConfirmation).bookingRef.length > 0 &&
-    typeof (v as BookingConfirmation).email === 'string'
+    typeof (v as BookingConfirmation).email === 'string' &&
+    ((v as BookingConfirmation).value === undefined || typeof (v as BookingConfirmation).value === 'number')
   );
 }
 

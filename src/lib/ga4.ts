@@ -20,6 +20,12 @@ declare global {
 // without a code change if the property ID ever changes.
 const GA4_ID = import.meta.env.VITE_GA4_MEASUREMENT_ID || 'G-BJ0L1QYF32';
 
+// Google Ads account + "Book appointment" conversion action (Google Ads → Goals →
+// Conversions). Public by nature, like the GA4 ID. The conversion is sent from
+// BookingConfirmed.tsx after a successful booking.
+const ADS_ID = 'AW-18635427429';
+const ADS_BOOKING_CONVERSION = `${ADS_ID}/vsLjCLylic0dEOWciLZF`;
+
 let initialized = false;
 
 export function initGA4(): void {
@@ -41,6 +47,21 @@ export function initGA4(): void {
 
   gtag('js', new Date());
   gtag('config', GA4_ID, { send_page_view: false });
+  // Load the Google Ads destination on the same gtag.js. Page views still come only
+  // from GA4Tracker (which reaches every configured destination), so no duplicates.
+  gtag('config', ADS_ID, { send_page_view: false });
+}
+
+/**
+ * Reports one completed booking to Google Ads. transaction_id makes Google Ads
+ * ignore repeats of the same booking (e.g. the customer refreshing the page).
+ */
+export function adsBookingConversion(bookingRef: string, value?: number): void {
+  window.gtag?.('event', 'conversion', {
+    send_to: ADS_BOOKING_CONVERSION,
+    transaction_id: bookingRef,
+    ...(value && value > 0 ? { value, currency: 'AUD' } : {}),
+  });
 }
 
 export function pageView(path: string, title?: string): void {

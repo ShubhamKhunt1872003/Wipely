@@ -1077,6 +1077,7 @@ const Book: React.FC = () => {
           bookingRef: response.bookingRef || ref,
           // Only claim an email went out when the Apps Script says it sent one.
           email: response.emailSent === true ? data.email : "",
+          value: calculatePrice(),
         };
         saveBookingConfirmation(confirmation);
         // replace: the Back button returns to the page before the form, not to a
