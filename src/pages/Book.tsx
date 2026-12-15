@@ -1168,7 +1168,39 @@ const Book: React.FC = () => {
     afternoon: "Afternoon (2pm – 5pm)",
   };
 
-  const renderBookingSummary = () => (
+  // Running total. `key={price}` re-mounts the number on every change, so it
+  // briefly pops and flashes - customers notice the price react to each choice.
+  const renderPrice = (className: string, color: string) => {
+    const price = calculatePrice();
+    return (
+      <motion.span
+        key={price}
+        initial={{ scale: 1.25, color: "#f59e0b" }}
+        animate={{ scale: 1, color }}
+        transition={{ duration: 0.45, ease: "easeOut" }}
+        className={`inline-block tabular-nums ${className}`}
+        aria-live="polite"
+      >
+        ${price}
+      </motion.span>
+    );
+  };
+
+  const renderTotal = () => (
+    <div className="bg-emerald-50 rounded-xl p-5">
+      <div className="flex justify-between items-center">
+        <span className="font-semibold text-gray-700 text-lg">
+          Estimated Total
+        </span>
+        {renderPrice("text-4xl font-extrabold", "#059669")}
+      </div>
+      <p className="text-xs text-gray-500 mt-2">
+        Final pricing may vary depending on property condition.
+      </p>
+    </div>
+  );
+
+  const renderBookingSummary = (showTotal = true) => (
     <>
       {/* Service */}
       <div>
@@ -1331,20 +1363,8 @@ const Book: React.FC = () => {
 
       <hr />
 
-      {/* Total */}
-      <div className="bg-emerald-50 rounded-xl p-5">
-        <div className="flex justify-between items-center">
-          <span className="font-semibold text-gray-700 text-lg">
-            Estimated Total
-          </span>
-          <span className="text-4xl font-extrabold text-emerald-600">
-            ${calculatePrice()}
-          </span>
-        </div>
-        <p className="text-xs text-gray-500 mt-2">
-          Final pricing may vary depending on property condition.
-        </p>
-      </div>
+      {/* Total (the desktop sidebar pins it below the list instead) */}
+      {showTotal && renderTotal()}
 
       {/* Features */}
       <div className="space-y-3 text-sm">
@@ -1472,11 +1492,12 @@ const Book: React.FC = () => {
           </p>
         </div>
 
-        {/* Compact mobile total bar - keeps the running price visible while the
-            full summary (desktop sidebar) is hidden on small screens */}
-        <div className="lg:hidden mb-6 bg-emerald-600 text-white rounded-xl px-5 py-3 flex items-center justify-between shadow-md">
+        {/* Compact mobile total bar. Sticky just under the fixed header (h-16), so the
+            running price stays on screen while the customer picks rooms and extras.
+            (The bottom of the screen is taken by the Call Now / Get a Quote bar.) */}
+        <div className="lg:hidden sticky top-[4.5rem] z-30 mb-6 bg-emerald-600 text-white rounded-xl px-5 py-3 flex items-center justify-between shadow-md">
           <span className="text-sm font-medium">Estimated Total</span>
-          <span className="text-xl font-bold">${calculatePrice()}</span>
+          {renderPrice("text-xl font-bold", "#ffffff")}
         </div>
 
         {/* Submission is triggered explicitly by the "Confirm Booking" button's
@@ -2489,15 +2510,22 @@ const Book: React.FC = () => {
 
             {/* Persistent Booking Summary sidebar (desktop only - mobile sees the
               compact total bar above, plus the full summary on the Review step) */}
+            {/* Fits the screen height: the item list scrolls inside the card and the
+                total stays pinned at the bottom, always visible without page scrolling. */}
             <aside className="hidden lg:block sticky top-24">
-              <div className="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
-                <div className="bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 p-6 text-white">
+              <div className="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden flex flex-col max-h-[calc(100vh-7rem)]">
+                <div className="shrink-0 bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 px-6 py-5 text-white">
                   <h3 className="text-2xl font-bold">🧾 Booking Summary</h3>
                   <p className="text-emerald-100 text-sm mt-1">
                     Review your booking before checkout
                   </p>
                 </div>
-                <div className="p-6 space-y-6">{renderBookingSummary()}</div>
+                <div className="flex-1 min-h-0 overflow-y-auto p-6 space-y-6">
+                  {renderBookingSummary(false)}
+                </div>
+                <div className="shrink-0 border-t border-gray-100 p-4 shadow-[0_-6px_12px_-8px_rgba(0,0,0,0.12)]">
+                  {renderTotal()}
+                </div>
               </div>
             </aside>
           </div>
