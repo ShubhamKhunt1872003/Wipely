@@ -110,6 +110,14 @@ export const ROUTES: RouteMeta[] = [
     description: 'Call +61 435 137 936 or email info@wipely.au to book or ask about Wipely cleaning in Melbourne.',
   },
   {
+    // Thank-you page after a booking; Google Ads counts views of it as conversions.
+    // noindex keeps it out of search results and the sitemap.
+    path: '/booking-confirmed',
+    title: 'Booking Received | Wipely',
+    description: 'Thanks for booking with Wipely. We’ll be in touch within 24 hours to confirm your clean.',
+    noindex: true,
+  },
+  {
     path: '/review',
     title: 'Leave a Review | Wipely',
     description: 'Tell us how your Wipely clean went.',

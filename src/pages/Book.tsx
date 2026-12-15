@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -32,10 +32,13 @@ import postalCodes from "../data/postalcode.json";
 import pricing from "../data/pricing.json";
 import extras from "../data/extras.json";
 import AddonCard from "../components/booking/AddonCard";
-import Confetti from "../components/Confetti";
 import { track, trackCustom } from "../lib/metaPixel";
 import { getAttribution, getMetaCookies } from "../lib/utm";
 import { generateBookingRef } from "../lib/bookingRef";
+import {
+  BOOKING_CONFIRMED_PATH,
+  saveBookingConfirmation,
+} from "../lib/bookingConfirmation";
 
 // Import service-specific extras
 const regularCleaningExtras = [
@@ -420,10 +423,7 @@ const Book: React.FC = () => {
   const preselectedExtraId = servicePreset?.extraId;
 
   const [currentStep, setCurrentStep] = useState(1);
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  // Set on a successful submit; shown on the success screen and emailed to the customer.
-  const [bookingRef, setBookingRef] = useState("");
-  const [submittedEmail, setSubmittedEmail] = useState("");
+  const navigate = useNavigate();
   const [selectedExtras, setSelectedExtras] = useState<string[]>(
     preselectedExtraId ? [preselectedExtraId] : [],
   );
@@ -1069,11 +1069,19 @@ const Book: React.FC = () => {
         // Conversion can be built in Events Manager if needed.
         track('Schedule', getBookingEventParams());
         trackCustom('CompleteBooking', getBookingEventParams());
-        // Prefer the server's ref in case the Apps Script ever issues its own.
-        setBookingRef(response.bookingRef || ref);
-        // Only claim an email went out when the Apps Script says it sent one.
-        setSubmittedEmail(response.emailSent === true ? data.email : "");
-        setIsSubmitted(true);
+        // Send the customer to the thank-you page. It has its own URL so Google
+        // Ads/GA4 can count a booking as "a view of /booking-confirmed" - the
+        // form's URL (/book) is the same before and after booking.
+        const confirmation = {
+          // Prefer the server's ref in case the Apps Script ever issues its own.
+          bookingRef: response.bookingRef || ref,
+          // Only claim an email went out when the Apps Script says it sent one.
+          email: response.emailSent === true ? data.email : "",
+        };
+        saveBookingConfirmation(confirmation);
+        // replace: the Back button returns to the page before the form, not to a
+        // form that was already submitted.
+        navigate(BOOKING_CONFIRMED_PATH, { replace: true, state: confirmation });
       } else {
         setSnackbarSeverity("error");
         setSnackbarMessage(response.error || "Submission failed");
@@ -1356,63 +1364,6 @@ const Book: React.FC = () => {
     </>
   );
 
-  if (isSubmitted) {
-    return (
-      <div className="py-16 sm:py-24 min-h-screen bg-gradient-to-br from-emerald-50 to-sage-50 flex items-center justify-center">
-        <Confetti />
-        <motion.div
-          initial={{ scale: 0.8, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.5 }}
-          className="max-w-md mx-auto px-4 text-center"
-        >
-          <div className="bg-white rounded-2xl p-8 shadow-lg">
-            <motion.div
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
-              className="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6"
-            >
-              <CheckCircle className="w-10 h-10 text-emerald-600" />
-            </motion.div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">
-              Booking Request Received!
-            </h2>
-            {bookingRef && (
-              <div className="mb-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3">
-                <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">
-                  Your booking reference
-                </p>
-                <p className="mt-1 font-mono text-xl font-bold tracking-wider text-gray-900">
-                  {bookingRef}
-                </p>
-              </div>
-            )}
-            <p className="text-gray-600 mb-3">
-              Thank you for choosing Wipely! We'll contact you within 24 hours
-              to confirm your booking and arrange the perfect time for your
-              clean.
-            </p>
-            {submittedEmail && (
-              <p className="text-sm text-gray-500 mb-6">
-                A confirmation has been sent to{" "}
-                <span className="font-medium text-gray-700">{submittedEmail}</span>.
-                Can't see it? Check your spam folder.
-              </p>
-            )}
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => (window.location.href = "/")}
-              className="btn-primary w-full"
-            >
-              Return to Home
-            </motion.button>
-          </div>
-        </motion.div>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-emerald-50 to-sage-50">

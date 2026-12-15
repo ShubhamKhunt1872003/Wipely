@@ -12,6 +12,7 @@ import { captureAttribution } from './lib/utm';
 import Home from './pages/Home';
 import Services from './pages/Services';
 import Book from './pages/Book';
+import BookingConfirmed from './pages/BookingConfirmed';
 import Reviews from './pages/Reviews';
 import Rating from './pages/Rating';
 import Blog from './pages/Blog';
@@ -62,6 +63,7 @@ export function AppRoutes() {
           <Route path="/services/commercial-cleaning" element={<CommercialSpacesCleaning />} />
 
           <Route path="/book" element={<Book />} />
+          <Route path="/booking-confirmed" element={<BookingConfirmed />} />
           <Route path="/reviews" element={<Reviews />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/about" element={<About />} />
