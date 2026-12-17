@@ -77,7 +77,7 @@ const StairCaseCleaning: React.FC = () => {
     { q: "Are the cleaning products safe for kids and pets?", a: "Yes. We use non-toxic, eco-friendly solutions." },
     { q: "Can you remove tough stains on carpeted stairs?", a: "We remove most common stains. Some set-in dyes may be permanent." },
     { q: "Do you clean staircases in apartments and units?", a: "Yes, we clean staircases in houses, apartments, and shared building stairwells." },
-    { q: "Do I need to be home during the clean?", a: "Not necessarily — many customers arrange access for us and go about their day." },
+    { q: "Do I need to be home during the clean?", a: "Not necessarily. Many customers arrange access for us and go about their day." },
   ];
 
   return (
@@ -172,7 +172,7 @@ const StairCaseCleaning: React.FC = () => {
             </h2>
             <p className="text-lg text-gray-600 leading-relaxed">
               Our professional staircase cleaning removes dirt, dust, and allergens from wooden,
-              carpeted, or tiled stairs — improving safety and extending their life. Ideal for
+              carpeted, or tiled stairs, improving safety and extending their life. Ideal for
               homeowners, renters, and property managers, whether it's inside the home or in
               shared building stairwells.
             </p>

@@ -86,7 +86,7 @@ const faqs = [
   {
     question: 'How do I book an end of lease clean?',
     answer:
-      'Book directly through our website — choose End of Lease Cleaning, enter your property details, and confirm your booking online, or call us on +61 435 137 936.',
+      'Book directly through our website: choose End of Lease Cleaning, enter your property details, and confirm your booking online, or call us on +61 435 137 936.',
   },
   {
     question: 'What areas do you service?',
@@ -113,7 +113,7 @@ const EndOfLease: React.FC = () => {
               End of Lease <span className="text-emerald-600">Cleaning</span>
             </h1>
             <p className="text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto mb-8">
-              Move out stress-free — we clean so you don't lose your bond.
+              Move out stress-free. We clean so you don't lose your bond.
             </p>
             <Link to="/book?service=end-of-lease-cleaning">
               <motion.button
@@ -285,7 +285,7 @@ const EndOfLease: React.FC = () => {
           <SectionHeading
             eyebrow="Add-Ons"
             title="Optional Add-On Services"
-            description="Enhance your bond clean with these additional services — add them during checkout"
+            description="Enhance your bond clean with these additional services, added during checkout"
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
@@ -314,7 +314,7 @@ const EndOfLease: React.FC = () => {
           <SectionHeading
             eyebrow="Why Choose Wipely"
             title="Why Choose Wipely for Your Exit Clean?"
-            description="We understand the stress of moving out — let us handle the cleaning while you focus on your move"
+            description="We understand the stress of moving out, so let us handle the cleaning while you focus on your move"
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">

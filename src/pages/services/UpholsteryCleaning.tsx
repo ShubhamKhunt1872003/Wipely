@@ -174,7 +174,7 @@ const UpholsteryCleaning: React.FC = () => {
           <div className="relative z-10">
             <h3 className="text-2xl font-bold text-gray-900 mb-6">The Wipely Difference</h3>
             <p className="text-gray-700 mb-6">
-              Our trained experts use safe, eco-friendly solutions and advanced techniques to remove allergens, oils, and stains that regular cleaning can't reach — while protecting your fabrics.
+              Our trained experts use safe, eco-friendly solutions and advanced techniques to remove allergens, oils, and stains that regular cleaning can't reach, while protecting your fabrics.
             </p>
 
             <div className="grid grid-cols-2 gap-4">

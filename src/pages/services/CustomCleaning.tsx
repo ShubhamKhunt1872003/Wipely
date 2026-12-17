@@ -46,7 +46,7 @@ const CustomCleaning: React.FC = () => {
     },
     {
       title: "BBQ Cleaning",
-      description: "Complete BBQ restoration — grills, plates and hoods degreased and sanitised.",
+      description: "Complete BBQ restoration: grills, plates and hoods degreased and sanitised.",
       image: bbqImg,
       href: "/services/bbq-cleaning"
     },
@@ -152,8 +152,8 @@ const CustomCleaning: React.FC = () => {
                 Custom Cleaning
               </h1>
               <p className="text-xl text-gray-600 max-w-xl mx-auto lg:mx-0">
-                Specialised cleaning solutions — carpet, upholstery, oven, BBQ, staircase and
-                commercial space cleaning — tailored to your unique needs, booked on their own or
+                Specialised cleaning solutions (carpet, upholstery, oven, BBQ, staircase and
+                commercial space cleaning) tailored to your unique needs, booked on their own or
                 added to any clean.
               </p>
             </motion.div>
@@ -208,7 +208,7 @@ const CustomCleaning: React.FC = () => {
             </h2>
             <p className="text-lg text-gray-600 leading-relaxed">
               Custom Cleaning is Wipely's collection of specialised, single-focus services for the
-              jobs a regular clean doesn't cover — carpets, upholstery, ovens, BBQs, staircases and
+              jobs a regular clean doesn't cover: carpets, upholstery, ovens, BBQs, staircases and
               commercial spaces. Book any service on its own, or add it as an extra to any Regular,
               End of Lease or Hourly Spring clean.
             </p>
@@ -376,7 +376,7 @@ const CustomCleaning: React.FC = () => {
               Transparent, Custom Pricing
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto mb-6">
-              Every specialised service is priced individually with no hidden fees — visit any
+              Every specialised service is priced individually with no hidden fees. Visit any
               service page above for its specific pricing, or start a booking for an instant quote.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">

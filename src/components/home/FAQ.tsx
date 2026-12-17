@@ -21,7 +21,7 @@ const faqs = [
   {
     question: 'How do I book a cleaning?',
     answer:
-      'Book directly through our website: choose your service, enter your property details, and confirm your booking online — or call us on +61 435 137 936.',
+      'Book directly through our website: choose your service, enter your property details, and confirm your booking online, or call us on +61 435 137 936.',
   },
   {
     question: 'Do you provide end-of-lease cleaning?',

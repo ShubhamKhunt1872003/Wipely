@@ -166,7 +166,7 @@ const Contact: React.FC = () => {
               <span className="block text-emerald-600">Hear From You</span>
             </h1>
             <p className="text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto mb-8">
-              Whether it's a question, a custom request, or a compliment — our team is always
+              Whether it's a question, a custom request, or a compliment, our team is always
               happy to chat.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -212,7 +212,7 @@ const Contact: React.FC = () => {
           >
             <h2 className="text-4xl font-bold text-gray-900 mb-6">Get in Touch</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Multiple ways to reach us — choose what works best for you
+              Multiple ways to reach us. Choose what works best for you
             </p>
           </motion.div>
 
@@ -486,7 +486,7 @@ const Contact: React.FC = () => {
           >
             <h2 className="text-4xl font-bold text-gray-900 mb-4">Why Get in Touch with Wipely</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Fast, friendly and reliable — that's the Wipely way
+              Fast, friendly and reliable: that's the Wipely way
             </p>
           </motion.div>
 

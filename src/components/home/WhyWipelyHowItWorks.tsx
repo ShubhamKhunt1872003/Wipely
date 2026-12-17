@@ -5,7 +5,7 @@ import SectionHeading from './SectionHeading';
 const reasons = [
   'Fully insured, background-checked cleaners',
   'Attention to detail on every job',
-  'Reliable scheduling — no chasing, no reshuffles',
+  'Reliable scheduling, with no chasing and no reshuffles',
   'Eco-conscious cleaning products',
   'Transparent, upfront pricing',
   'Customer-focused service',

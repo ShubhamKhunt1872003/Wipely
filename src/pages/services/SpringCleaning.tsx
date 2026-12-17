@@ -137,7 +137,7 @@ const SpringCleaning: React.FC = () => {
                 Hourly Spring Cleaning
               </h1>
               <p className="text-xl text-gray-600 max-w-xl mx-auto lg:mx-0">
-                Revive your home with a comprehensive, hourly-rate deep clean — no contracts,
+                Revive your home with a comprehensive, hourly-rate deep clean. No contracts,
                 just a fresh start whenever you need one.
               </p>
             </motion.div>
@@ -194,7 +194,7 @@ const SpringCleaning: React.FC = () => {
               </h2>
               <p className="text-lg text-gray-600 mb-8 leading-relaxed">
                 Perfect for post-party cleanups, seasonal refreshes or getting ready for guests, our
-                hourly deep clean tackles the details a regular clean skips — behind furniture,
+                hourly deep clean tackles the details a regular clean skips, like behind furniture,
                 fixtures and fittings. Charged by the hour, you choose the time you need and can add
                 extras like appliance wipe-downs or window cleaning as required.
               </p>
@@ -434,7 +434,7 @@ const SpringCleaning: React.FC = () => {
               Simple, Transparent Hourly Pricing
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto mb-6">
-              Charged by the hour with optional extras at checkout — no lock-in contracts, no
+              Charged by the hour with optional extras at checkout. No lock-in contracts, no
               hidden fees. Get an instant, accurate quote for your home in the booking form.
             </p>
             <Link to="/book?service=hourly-spring-cleaning">

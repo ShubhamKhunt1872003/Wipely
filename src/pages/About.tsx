@@ -34,7 +34,7 @@ const About: React.FC = () => {
       icon: Sparkles,
       title: 'Attention to Detail',
       description:
-        'We follow a thorough, room-by-room checklist so nothing gets missed — from skirting boards to splashbacks.',
+        'We follow a thorough, room-by-room checklist so nothing gets missed, from skirting boards to splashbacks.',
     },
     {
       icon: Leaf,
@@ -46,7 +46,7 @@ const About: React.FC = () => {
       icon: CalendarClock,
       title: 'Flexible Scheduling',
       description:
-        'One-off, weekly, fortnightly or move-out cleans — booked online in minutes, around your schedule.',
+        'One-off, weekly, fortnightly or move-out cleans, booked online in minutes, around your schedule.',
     },
   ];
 
@@ -93,7 +93,7 @@ const About: React.FC = () => {
               <span className="block text-emerald-600">Cleaning Specialists</span>
             </h1>
             <p className="text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto mb-8">
-              Professional, reliable cleaning for homes and businesses — delivered by a local team
+              Professional, reliable cleaning for homes and businesses, delivered by a local team
               that treats every property like it's our own.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -157,7 +157,7 @@ const About: React.FC = () => {
               <p className="text-lg text-gray-600 leading-relaxed">
                 From regular house cleans to end-of-lease jobs and specialised services like carpet
                 and upholstery cleaning, our team brings the same care and attention to detail to
-                every booking — big or small.
+                every booking, big or small.
               </p>
             </motion.div>
 
@@ -200,7 +200,7 @@ const About: React.FC = () => {
             <p className="text-lg md:text-xl text-gray-600 leading-relaxed">
               To deliver reliable, professional cleaning that gives Melbourne families and
               businesses their time back. We believe a clean, well-maintained space shouldn't be a
-              source of stress — it should be one less thing on your list, handled properly by
+              source of stress. It should be one less thing on your list, handled properly by
               people who take pride in their work.
             </p>
           </motion.div>
@@ -286,7 +286,7 @@ const About: React.FC = () => {
               <p className="text-lg text-gray-600 leading-relaxed mb-4">
                 Every Wipely cleaner is police-checked, fully insured and trained on our cleaning
                 standards before they take on their first booking. We don't outsource to
-                unfamiliar contractors — you get a professional who knows exactly what a Wipely
+                unfamiliar contractors. You get a professional who knows exactly what a Wipely
                 clean looks like.
               </p>
               <p className="text-lg text-gray-600 leading-relaxed">
@@ -372,7 +372,7 @@ const About: React.FC = () => {
             <Star className="w-10 h-10 mx-auto mb-4" />
             <h2 className="text-4xl md:text-5xl font-bold mb-6">Customer Satisfaction Comes First</h2>
             <p className="text-xl text-emerald-100 max-w-3xl mx-auto">
-              We measure success by whether you'd book us again — and the results speak for
+              We measure success by whether you'd book us again, and the results speak for
               themselves
             </p>
           </motion.div>
@@ -439,8 +439,8 @@ const About: React.FC = () => {
               <p className="text-lg text-gray-600 leading-relaxed mb-4">
                 Not every home needs the same clean. That's why Wipely offers regular weekly or
                 fortnightly cleaning, one-off spring cleans, end-of-lease cleaning and a full
-                range of custom services — carpet, upholstery, oven, BBQ and staircase cleaning
-                — that can be booked on their own or added to any clean.
+                range of custom services (carpet, upholstery, oven, BBQ and staircase cleaning)
+                that can be booked on their own or added to any clean.
               </p>
               <p className="text-lg text-gray-600 leading-relaxed">
                 Booking is simple: choose your service, pick a time that suits you, and we take
@@ -524,8 +524,8 @@ const About: React.FC = () => {
               </div>
 
               <p className="text-lg text-gray-600 leading-relaxed">
-                From the CBD to the leafy eastern and south-eastern suburbs — including Malvern
-                East, Bentleigh East and everywhere in between — our local team understands what
+                From the CBD to the leafy eastern and south-eastern suburbs, including Malvern
+                East, Bentleigh East and everywhere in between, our local team understands what
                 Melbourne homes and businesses need.
               </p>
             </motion.div>

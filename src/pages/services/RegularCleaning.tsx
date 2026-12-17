@@ -525,7 +525,7 @@ const RegularCleaning: React.FC = () => {
               Book Your Cleaning Services in Melbourne Today!
             </h2>
             <p className="!text-lg mb-8 max-w-2xl mx-auto text-emerald-50">
-              Trusted by hundreds of happy customers — fast, eco-friendly cleaning at your fingertips.
+              Trusted by hundreds of happy customers: fast, eco-friendly cleaning at your fingertips.
             </p>
             <Link to="/book?service=regular-house-cleaning">
               <motion.button

@@ -175,7 +175,7 @@ const CommercialSpacesCleaning: React.FC = () => {
               Expert Cleaning for Your Commercial Space
             </h2>
             <p className="text-lg text-gray-600 leading-relaxed mb-8">
-              Maintain a clean, safe, welcoming environment for employees and clients — built for
+              Maintain a clean, safe, welcoming environment for employees and clients, built for
               offices, retail stores, clinics, and other business spaces across Melbourne.
             </p>
             <div className="grid grid-cols-2 gap-4">
