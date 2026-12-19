@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Camera, CheckCircle2, MapPin } from 'lucide-react';
 import SectionHeading from './home/SectionHeading';
+import PhotoLightbox, { ExpandHint, type LightboxPhoto } from './PhotoLightbox';
 import type { BeforeAfterPair, CleaningJob } from '../data/beforeAfterPhotos';
 
 interface BeforeAfterJobProps {
@@ -35,6 +36,13 @@ const BeforeAfterJob: React.FC<BeforeAfterJobProps> = ({
   const activeJob = jobs?.find((j) => j.id === activeId) ?? jobs?.[0];
   const shown = activeJob?.pairs ?? pairs ?? [];
   const showTabs = !!jobs && jobs.length > 1;
+
+  // Lightbox walks through the shown pairs in order: before, after, next before, ...
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const lightboxPhotos: LightboxPhoto[] = shown.flatMap((pair) => [
+    { src: pair.before, alt: `${pair.label} before the Wipely clean`, caption: pair.label, badge: 'Before' },
+    { src: pair.after, alt: `${pair.label} after the Wipely clean`, caption: pair.label, badge: 'After' },
+  ]);
 
   const gridCols =
     shown.length === 1
@@ -97,34 +105,50 @@ const BeforeAfterJob: React.FC<BeforeAfterJobProps> = ({
             ? { role: 'tabpanel', id: `job-panel-${activeJob!.id}`, 'aria-labelledby': `job-tab-${activeJob!.id}` }
             : {})}
         >
-          {shown.map((pair) => (
+          {shown.map((pair, pairIndex) => (
             <li key={pair.before} className="rounded-2xl overflow-hidden bg-white border border-gray-100 shadow-sm">
               <div className="grid grid-cols-2 gap-0.5 bg-gray-200">
                 <figure className="relative">
-                  <img
-                    src={pair.before}
-                    alt={`${pair.label} before the Wipely clean`}
-                    width={900}
-                    height={1200}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full aspect-[3/4] object-cover"
-                  />
-                  <figcaption className="absolute top-2 left-2 bg-black/70 text-white !text-xs font-semibold px-2 py-1 rounded">
+                  <button
+                    type="button"
+                    onClick={() => setOpenIndex(pairIndex * 2)}
+                    aria-label={`View larger photo: ${pair.label}, before`}
+                    className="group relative block w-full cursor-zoom-in overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-500"
+                  >
+                    <img
+                      src={pair.before}
+                      alt={`${pair.label} before the Wipely clean`}
+                      width={900}
+                      height={1200}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full aspect-[3/4] object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <ExpandHint />
+                  </button>
+                  <figcaption className="pointer-events-none absolute top-2 left-2 bg-black/70 text-white !text-xs font-semibold px-2 py-1 rounded">
                     Before
                   </figcaption>
                 </figure>
                 <figure className="relative">
-                  <img
-                    src={pair.after}
-                    alt={`${pair.label} after the Wipely clean`}
-                    width={900}
-                    height={1200}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full aspect-[3/4] object-cover"
-                  />
-                  <figcaption className="absolute top-2 left-2 bg-emerald-600 text-white !text-xs font-semibold px-2 py-1 rounded">
+                  <button
+                    type="button"
+                    onClick={() => setOpenIndex(pairIndex * 2 + 1)}
+                    aria-label={`View larger photo: ${pair.label}, after`}
+                    className="group relative block w-full cursor-zoom-in overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-500"
+                  >
+                    <img
+                      src={pair.after}
+                      alt={`${pair.label} after the Wipely clean`}
+                      width={900}
+                      height={1200}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full aspect-[3/4] object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <ExpandHint />
+                  </button>
+                  <figcaption className="pointer-events-none absolute top-2 left-2 bg-emerald-600 text-white !text-xs font-semibold px-2 py-1 rounded">
                     After
                   </figcaption>
                 </figure>
@@ -139,6 +163,13 @@ const BeforeAfterJob: React.FC<BeforeAfterJobProps> = ({
             </li>
           ))}
         </ul>
+
+        <PhotoLightbox
+          photos={lightboxPhotos}
+          index={openIndex}
+          onClose={() => setOpenIndex(null)}
+          onChange={setOpenIndex}
+        />
 
         <p className="mt-6 flex items-center justify-center gap-2 !text-sm text-gray-500 text-center">
           <Camera className="w-4 h-4 shrink-0" aria-hidden="true" />
