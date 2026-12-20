@@ -36,6 +36,12 @@ import { track, trackCustom } from "../lib/metaPixel";
 import { getAttribution, getMetaCookies } from "../lib/utm";
 import { generateBookingRef } from "../lib/bookingRef";
 import {
+  FULLY_BOOKED_UNTIL,
+  earliestBookableDate,
+  formatDayMonth,
+  isFullyBookedPeriodActive,
+} from "../data/bookingAvailability";
+import {
   BOOKING_CONFIRMED_PATH,
   saveBookingConfirmation,
 } from "../lib/bookingConfirmation";
@@ -384,7 +390,17 @@ const validationSchema = yup.object().shape({
     .min(0, "Living rooms must be 0 or more")
     .required("Living rooms is required"),
   postalCode: yup.string().required("Postal code is required"),
-  preferredDate: yup.string().required("Please select a preferred date"),
+  preferredDate: yup
+    .string()
+    .required("Please select a preferred date")
+    .test(
+      "bookable-date",
+      () =>
+        isFullyBookedPeriodActive()
+          ? `We're fully booked until ${formatDayMonth(FULLY_BOOKED_UNTIL)}. Please choose ${formatDayMonth(earliestBookableDate())} or later.`
+          : "Please choose today or a future date",
+      (value) => !value || value >= earliestBookableDate(),
+    ),
   preferredTime: yup.string().required("Please select a preferred time"),
   firstName: yup
     .string()
@@ -1785,13 +1801,29 @@ const Book: React.FC = () => {
                     Let us know when you'd like your clean.
                   </p>
 
+                  {isFullyBookedPeriodActive() && (
+                    <div
+                      role="status"
+                      className="mb-6 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-amber-900"
+                    >
+                      <Calendar className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" aria-hidden="true" />
+                      <p className="!text-sm">
+                        <span className="font-semibold">
+                          We're fully booked until {formatDayMonth(FULLY_BOOKED_UNTIL)}.
+                        </span>{" "}
+                        The earliest date you can book is{" "}
+                        {formatDayMonth(earliestBookableDate())}.
+                      </p>
+                    </div>
+                  )}
+
                   <div className="mb-8">
                     <label className="block text-sm font-medium text-gray-700 mb-2">
                       Select Date
                     </label>
                     <input
                       type="date"
-                      min={new Date().toISOString().split("T")[0]}
+                      min={earliestBookableDate()}
                       {...register("preferredDate")}
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 transition-colors duration-200"
                     />
